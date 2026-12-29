@@ -802,7 +802,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     .details-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(14, 41, 36, 0.58);
       backdrop-filter: blur(5px);
       z-index: 1000;
       display: flex;
@@ -820,10 +820,10 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       width: 92%;
       max-width: 580px;
       max-height: 90vh;
-      background: #14141E;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg, 12px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       z-index: 1010;
@@ -832,11 +832,11 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .modal-header {
       padding: 1.1rem 1.4rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--brand-deep);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #181826;
+      background: var(--brand);
       border-top-left-radius: inherit;
       border-top-right-radius: inherit;
     }
@@ -852,8 +852,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       height: 26px;
       border-radius: 6px;
       background: var(--primary);
-      color: #FFFFFF;
-      font-weight: 700;
+      color: var(--primary-ink);
+      font-weight: 800;
       font-size: 1rem;
       display: flex;
       align-items: center;
@@ -863,7 +863,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     .modal-title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text);
+      color: #F5F7F4;
       margin: 0;
     }
 
@@ -874,6 +874,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       gap: 1rem;
       max-height: calc(90vh - 140px);
       overflow-y: auto;
+      background: var(--surface);
     }
 
     .modal-footer {
@@ -883,7 +884,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       align-items: center;
       justify-content: flex-end;
       gap: 0.75rem;
-      background: #181826;
+      background: var(--bg);
       border-bottom-left-radius: inherit;
       border-bottom-right-radius: inherit;
     }
@@ -896,14 +897,14 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .form-label {
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .form-label .required {
-      color: #EF4444;
+      color: var(--danger);
     }
 
     .form-row-2 {
@@ -917,22 +918,22 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       width: 100%;
       max-width: 600px;
       height: 100%;
-      background: #14141E;
+      background: var(--surface);
       border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.7);
+      box-shadow: var(--shadow-sheet);
       animation: slideInSheet 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .sheet-header {
       padding: 0.85rem 1.25rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--brand-deep);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      background: #161624;
+      background: var(--brand);
       flex-shrink: 0;
     }
 
@@ -950,7 +951,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       flex-shrink: 0;
     }
 
-    /* Flow Action Buttons */
+    /* Flow Action Buttons (on Petrol Green Header) */
     .btn-flow {
       display: inline-flex;
       align-items: center;
@@ -965,24 +966,26 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .btn-flow-start {
-      background: #3B82F6;
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(212, 240, 106, 0.26);
     }
 
     .btn-flow-start:hover {
-      background: #2563EB;
+      background: var(--primary-hover);
     }
 
     .btn-flow-finish {
       background: #F59E0B;
-      color: #000000;
+      color: var(--brand-deep);
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.32);
     }
 
     .btn-flow-finish:hover {
-      background: #D97706;
+      background: #B45309;
+      color: #FFFFFF;
     }
 
     .qa-quick-actions {
@@ -994,7 +997,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     .flow-label {
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: rgba(245, 247, 244, 0.85);
     }
 
     .btn-qa-action {
@@ -1008,35 +1011,35 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .btn-qa-approve {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: #10B981;
-      color: #34D399;
+      background: rgba(74, 222, 128, 0.16);
+      border-color: #4ADE80;
+      color: #DCFCE7;
     }
 
     .btn-qa-approve:hover {
-      background: #10B981;
+      background: #15803D;
       color: #FFFFFF;
     }
 
     .btn-qa-pending {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: #F59E0B;
-      color: #FBBF24;
+      background: rgba(251, 191, 36, 0.18);
+      border-color: #FBBF24;
+      color: #FEF3C7;
     }
 
     .btn-qa-pending:hover {
       background: #F59E0B;
-      color: #000000;
+      color: var(--brand-deep);
     }
 
     .btn-qa-reject {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #EF4444;
-      color: #F87171;
+      background: rgba(248, 113, 113, 0.18);
+      border-color: #F87171;
+      color: #FEE2E2;
     }
 
     .btn-qa-reject:hover {
-      background: #EF4444;
+      background: #B91C1C;
       color: #FFFFFF;
     }
 
@@ -1045,18 +1048,18 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       align-items: center;
       gap: 0.5rem;
       padding: 0.25rem 0.75rem;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(212, 240, 106, 0.16);
+      border: 1px solid rgba(212, 240, 106, 0.45);
       border-radius: 9999px;
-      color: #34D399;
+      color: var(--primary);
       font-size: 0.8125rem;
       font-weight: 700;
     }
 
     .btn-reopen {
       background: transparent;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #A7F3D0;
+      border: 1px solid rgba(245, 247, 244, 0.35);
+      color: #F5F7F4;
       font-size: 0.6875rem;
       font-weight: 600;
       padding: 0.1rem 0.45rem;
@@ -1066,10 +1069,10 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .btn-reopen:hover {
-      background: rgba(16, 185, 129, 0.3);
+      background: rgba(245, 247, 244, 0.16);
     }
 
-    /* Save button */
+    /* Save button (on Petrol Green Header) */
     .btn-save {
       display: inline-flex;
       align-items: center;
@@ -1077,47 +1080,51 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       padding: 0.45rem 0.9rem;
       border-radius: var(--radius-sm);
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       transition: all var(--transition-fast);
     }
 
     .btn-save.clean {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      border-color: var(--border);
+      background: rgba(245, 247, 244, 0.10);
+      color: rgba(245, 247, 244, 0.65);
+      border-color: rgba(245, 247, 244, 0.22);
       cursor: default;
     }
 
     .btn-save.dirty {
       background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
+      color: var(--primary-ink);
+      box-shadow: 0 2px 8px rgba(212, 240, 106, 0.28);
+    }
+
+    .btn-save.dirty:hover {
+      background: var(--primary-hover);
     }
 
     .btn-save.saving {
       background: var(--primary-dark);
-      color: #FFFFFF;
+      color: var(--primary-ink);
       cursor: wait;
     }
 
     .btn-save.saved {
-      background: rgba(16, 185, 129, 0.2);
-      color: #34D399;
-      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(212, 240, 106, 0.20);
+      color: var(--primary);
+      border-color: rgba(212, 240, 106, 0.50);
     }
 
     .btn-save.error {
-      background: rgba(239, 68, 68, 0.2);
-      color: #F87171;
-      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(248, 113, 113, 0.22);
+      color: #FEE2E2;
+      border-color: #F87171;
     }
 
     .btn-delete, .btn-close {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--text-muted);
+      color: rgba(245, 247, 244, 0.80);
       padding: 0.4rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
@@ -1128,13 +1135,13 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .btn-delete:hover {
-      color: #F87171;
-      background: rgba(239, 68, 68, 0.1);
+      color: #FECACA;
+      background: rgba(239, 68, 68, 0.22);
     }
 
     .btn-close:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      background: rgba(245, 247, 244, 0.14);
     }
 
     /* Alert Banners */
@@ -1148,15 +1155,15 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .qa-alert-banner.alert-rejected {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.3);
-      color: #FCA5A5;
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #991B1B;
     }
 
     .qa-alert-banner.alert-pending {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.3);
-      color: #FCD34D;
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
     }
 
     .alert-icon {
@@ -1178,24 +1185,26 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       flex-direction: column;
       gap: 1.25rem;
       flex: 1;
+      background: var(--surface);
     }
 
     /* Explicit Bordered Input Box for Title */
     .title-input-box {
       width: 100%;
-      background: #0F0F17 !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+      background: var(--bg) !important;
+      border: 1.5px solid var(--border) !important;
       border-radius: var(--radius-md, 8px) !important;
       padding: 0.65rem 0.85rem !important;
       font-size: 0.9375rem !important;
       font-weight: 600 !important;
-      color: #FFFFFF !important;
+      color: var(--brand) !important;
       transition: all var(--transition-fast);
     }
 
     .title-input-box:focus {
-      border-color: var(--primary) !important;
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25) !important;
+      background: var(--surface) !important;
+      border-color: var(--border-focus) !important;
+      box-shadow: 0 0 0 3px var(--primary-soft) !important;
     }
 
     /* Project chip and input */
@@ -1223,7 +1232,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--surface-secondary, #1B1B28);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 0.35rem 0.65rem;
@@ -1232,7 +1241,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .calendar-icon {
-      color: var(--primary);
+      color: var(--brand);
       flex-shrink: 0;
     }
 
@@ -1278,10 +1287,10 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .property-label {
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     /* Priority Pills */
@@ -1292,8 +1301,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .pill-btn {
       flex: 1;
-      padding: 0.35rem 0.6rem;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 0.38rem 0.6rem;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       border-radius: var(--radius-sm);
@@ -1304,28 +1313,36 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       text-align: center;
     }
 
+    .pill-btn:hover {
+      background: var(--surface-secondary);
+      color: var(--brand);
+    }
+
     .pill-btn.pill-low.active {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: #3B82F6;
-      color: #93C5FD;
+      background: #E0F2FE;
+      border-color: #0369A1;
+      color: #0369A1;
+      font-weight: 700;
     }
 
     .pill-btn.pill-normal.active {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: #10B981;
-      color: #6EE7B7;
+      background: var(--primary);
+      border-color: var(--brand);
+      color: var(--primary-ink);
+      font-weight: 700;
     }
 
     .pill-btn.pill-high.active {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #EF4444;
-      color: #FCA5A5;
+      background: #FEE2E2;
+      border-color: #B91C1C;
+      color: #991B1B;
+      font-weight: 700;
     }
 
     /* Mandatory Reason Prompt */
     .reason-modal-box {
-      background: rgba(239, 68, 68, 0.08);
-      border: 1.5px solid #EF4444;
+      background: #FEF2F2;
+      border: 1.5px solid #DC2626;
       border-radius: var(--radius-md);
       padding: 1rem;
       display: flex;
@@ -1336,7 +1353,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .reason-header {
       font-size: 0.875rem;
-      color: #FFFFFF;
+      color: #991B1B;
     }
 
     .reason-subtitle {
@@ -1370,10 +1387,10 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .field-label {
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .desc-mode-toggle {
@@ -1386,15 +1403,16 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       border: 1px solid transparent;
       color: var(--text-muted);
       font-size: 0.75rem;
-      padding: 0.15rem 0.5rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
 
     .btn-toggle.active {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--border);
-      color: var(--text);
+      background: var(--primary);
+      border-color: var(--brand);
+      color: var(--primary-ink);
     }
 
     .desc-textarea {
@@ -1406,7 +1424,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     .markdown-preview {
       min-height: 80px;
       padding: 0.65rem 0.85rem;
-      background: var(--surface-secondary, #1B1B28);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 0.875rem;
@@ -1428,19 +1446,19 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     kbd {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--surface-secondary);
+      border: 1px solid var(--border);
       border-radius: 4px;
       padding: 0.1rem 0.35rem;
       font-size: 0.75rem;
       font-family: inherit;
-      color: #E2E8F0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      color: var(--brand);
+      font-weight: 600;
     }
 
     .paste-capture-box {
-      border: 1.5px dashed rgba(167, 139, 250, 0.35);
-      background: rgba(167, 139, 250, 0.04);
+      border: 1.5px dashed rgba(22, 61, 54, 0.35);
+      background: var(--bg);
       border-radius: var(--radius-sm, 8px);
       padding: 0.85rem 1rem;
       transition: all var(--transition-fast);
@@ -1451,15 +1469,15 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     .paste-capture-box:hover,
     .paste-capture-box.focused,
     .paste-capture-box:focus {
-      border-color: var(--primary, #8B5CF6);
-      background: rgba(139, 92, 246, 0.1);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+      border-color: var(--brand);
+      background: rgba(212, 240, 106, 0.18);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .paste-capture-box.dragover {
-      border-color: #34D399;
-      background: rgba(16, 185, 129, 0.12);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+      border-color: var(--success);
+      background: var(--success-soft);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.20);
     }
 
     .paste-box-content {
@@ -1472,8 +1490,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       width: 40px;
       height: 40px;
       border-radius: 8px;
-      background: rgba(139, 92, 246, 0.15);
-      color: #C4B5FD;
+      background: var(--surface-secondary);
+      color: var(--brand);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1482,9 +1500,9 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .paste-icon-badge.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(139, 92, 246, 0.4);
+      background: var(--brand);
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(22, 61, 54, 0.25);
     }
 
     .paste-box-text {
@@ -1503,15 +1521,15 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .paste-status.active {
-      color: #C4B5FD;
+      color: var(--brand);
     }
 
     .status-pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34D399;
-      box-shadow: 0 0 6px #34D399;
+      background: var(--success);
+      box-shadow: 0 0 6px var(--success);
       animation: pulse 1.2s infinite;
       display: inline-block;
     }
@@ -1531,10 +1549,10 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       align-items: center;
       gap: 0.35rem;
       padding: 0.35rem 0.75rem;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(139, 92, 246, 0.4);
+      background: var(--brand);
+      border: 1px solid var(--brand);
       border-radius: var(--radius-sm);
-      color: #E2E8F0;
+      color: #F5F7F4;
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
@@ -1544,8 +1562,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .btn-paste-clipboard:hover {
       background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--brand);
     }
 
     .image-actions-bar {
@@ -1564,10 +1582,10 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .paste-feedback-badge {
       font-size: 0.75rem;
-      font-weight: 600;
-      color: #34D399;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-weight: 700;
+      color: #166534;
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
       padding: 0.2rem 0.55rem;
       border-radius: 4px;
       animation: fadeIn 0.15s ease-out;
@@ -1577,8 +1595,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       position: absolute;
       bottom: 2px;
       left: 2px;
-      background: rgba(0, 0, 0, 0.75);
-      color: #E2E8F0;
+      background: rgba(14, 41, 36, 0.85);
+      color: #F5F7F4;
       font-size: 0.625rem;
       font-weight: 700;
       padding: 0.05rem 0.3rem;
@@ -1625,12 +1643,12 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       overflow: hidden;
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: transform var(--transition-fast);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
     }
 
     .thumbnail-wrapper:hover {
       transform: scale(1.05);
-      border-color: var(--primary);
+      border-color: var(--brand);
     }
 
     .task-thumbnail {
@@ -1646,8 +1664,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.75);
-      color: #FFFFFF;
+      background: rgba(14, 41, 36, 0.85);
+      color: #F5F7F4;
       border: none;
       font-size: 0.6875rem;
       display: flex;
@@ -1658,8 +1676,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     /* QA Verification Section with Top Fixed Input & Accordion */
     .qa-verification-section {
-      background: rgba(245, 158, 11, 0.05);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
       border-radius: var(--radius-md);
       padding: 1rem;
       display: flex;
@@ -1682,9 +1700,9 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     .qa-badge {
       font-size: 0.6875rem;
       font-weight: 800;
-      background: #F59E0B;
-      color: #000000;
-      padding: 0.15rem 0.4rem;
+      background: var(--brand);
+      color: var(--primary);
+      padding: 0.15rem 0.45rem;
       border-radius: 4px;
     }
 
@@ -1692,12 +1710,13 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: #FCD34D;
+      color: #92400E;
     }
 
     .qa-progress-count {
       font-size: 0.75rem;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     /* Fixed Input at the Top */
@@ -1712,28 +1731,28 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     /* Accordion */
     .qa-accordion {
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      background: rgba(0, 0, 0, 0.2);
+      background: var(--surface);
     }
 
     .accordion-trigger {
       width: 100%;
       padding: 0.55rem 0.75rem;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--bg);
       border: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      color: var(--text);
+      color: var(--brand);
       font-size: 0.8125rem;
       font-weight: 600;
     }
 
     .accordion-trigger:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-secondary);
     }
 
     .accordion-icon {
@@ -1761,6 +1780,13 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       padding: 0.25rem 0;
     }
 
+    .checkbox-container input[type="checkbox"] {
+      accent-color: var(--brand);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
     .qa-check-input {
       flex: 1;
       background: transparent;
@@ -1773,7 +1799,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .qa-check-input:focus {
       outline: none;
-      border-bottom-color: var(--primary);
+      border-bottom-color: var(--brand);
     }
 
     .qa-check-input.completed-text {
@@ -1791,7 +1817,7 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .btn-remove-qa:hover {
-      color: #F87171;
+      color: var(--danger);
     }
 
     .qa-empty-hint {
@@ -1809,14 +1835,15 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
 
     .qa-notes-label {
       font-size: 0.75rem;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     /* LIGHTBOX OVERLAY */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(14, 41, 36, 0.90);
       backdrop-filter: blur(8px);
       z-index: 2000;
       display: flex;
@@ -1840,16 +1867,16 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
       max-height: 85vh;
       object-fit: contain;
       border-radius: 8px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     }
 
     .btn-lightbox-close {
       position: absolute;
       top: -36px;
       right: 0;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(245, 247, 244, 0.18);
       border: none;
-      color: #FFFFFF;
+      color: #F5F7F4;
       font-size: 1.25rem;
       width: 32px;
       height: 32px;
@@ -1862,7 +1889,8 @@ import { SafeMarkdownPipe } from '../../pipes/safe-markdown.pipe';
     }
 
     .btn-lightbox-close:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: var(--primary);
+      color: var(--primary-ink);
     }
 
     @keyframes fadeInBackdrop {

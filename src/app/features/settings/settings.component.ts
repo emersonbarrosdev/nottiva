@@ -23,14 +23,14 @@ import { Project } from '../../core/models/project.model';
           <span>Voltar para tarefas</span>
         </a>
         <div class="logo-mini">
-          <span>TODO <strong class="highlight">PRO</strong></span>
+          <span>Nottiva</span>
         </div>
       </header>
 
       <main class="settings-content">
         <div class="settings-card">
           <h1 class="page-title">Configurações da Conta</h1>
-          <p class="page-subtitle">Gerencie suas preferências de uso, projetos arquivados e sessão no TODO PRO.</p>
+          <p class="page-subtitle">Gerencie suas preferências de uso, projetos arquivados e sessão no Nottiva.</p>
 
           <!-- Email Section -->
           <section class="settings-section">
@@ -113,7 +113,7 @@ import { Project } from '../../core/models/project.model';
                 class="btn btn-danger btn-sm"
                 (click)="handleLogout()"
               >
-                Sair do TODO PRO
+                Sair do Nottiva
               </button>
             </div>
           </section>
@@ -129,13 +129,13 @@ import { Project } from '../../core/models/project.model';
 
     .settings-header {
       height: 60px;
-      border-bottom: 1px solid var(--border);
-      padding: 0 1.5rem;
+      background: var(--brand);
+      border-bottom: 1px solid var(--brand-deep);
+      box-shadow: 0 2px 10px rgba(14, 41, 36, 0.16);
+      padding: 0 max(1.5rem, calc((100% - 852px) / 2));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 900px;
-      margin: 0 auto;
     }
 
     .back-link {
@@ -143,24 +143,24 @@ import { Project } from '../../core/models/project.model';
       align-items: center;
       gap: 0.5rem;
       font-size: 0.875rem;
-      color: var(--text-secondary);
+      font-weight: 500;
+      color: rgba(245, 247, 244, 0.88);
       transition: color var(--transition-fast);
       text-decoration: none;
     }
 
     .back-link:hover {
-      color: var(--text);
+      color: var(--primary);
+      text-decoration: none;
     }
 
     .logo-mini {
       font-size: 1rem;
       font-weight: 700;
-      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      color: #F5F7F4;
     }
 
-    .highlight {
-      color: var(--primary);
-    }
 
     .settings-content {
       max-width: 900px;
@@ -320,7 +320,7 @@ export class SettingsComponent implements OnInit {
     if (user?.email) {
       this.userEmail.set(user.email);
     } else {
-      this.userEmail.set('usuario@todopro.app');
+      this.userEmail.set('usuario@example.invalid');
     }
 
     if (user) {

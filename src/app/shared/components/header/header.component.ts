@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, signal, inject, computed, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal, inject, computed, HostListener, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -13,13 +13,9 @@ import { Project } from '../../../core/models/project.model';
       <div class="header-container">
         <!-- Logo -->
         <div class="brand-group">
-          <a routerLink="/" class="logo" aria-label="TODO PRO Início">
-            <div class="logo-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <span class="logo-text">TODO <span class="logo-highlight">PRO</span></span>
+          <a routerLink="/" class="logo" aria-label="Nottiva Início">
+            <img class="logo-icon" src="favicon.svg" width="28" height="28" alt="" />
+            <span class="logo-text">Nottiva</span>
           </a>
         </div>
 
@@ -128,9 +124,9 @@ import { Project } from '../../../core/models/project.model';
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 15, 23, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: var(--brand);
+      border-bottom: 1px solid var(--brand-deep);
+      box-shadow: 0 2px 10px rgba(14, 41, 36, 0.16);
       height: 60px;
     }
 
@@ -160,28 +156,25 @@ import { Project } from '../../../core/models/project.model';
       flex-shrink: 0;
     }
 
+    .logo:hover {
+      text-decoration: none;
+    }
+
     .logo-icon {
       width: 28px;
       height: 28px;
-      border-radius: var(--radius-sm);
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.35);
+      border-radius: 7px;
+      background: var(--brand-deep);
+      box-shadow: 0 0 0 1px rgba(212, 240, 106, 0.30), 0 2px 8px rgba(7, 24, 20, 0.35);
     }
 
     .logo-text {
       font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      color: #F5F7F4;
     }
 
-    .logo-highlight {
-      color: var(--primary);
-    }
 
     /* Project Selector Dropdown */
     .project-selector-wrapper {
@@ -194,9 +187,9 @@ import { Project } from '../../../core/models/project.model';
       gap: 0.5rem;
       padding: 0.35rem 0.75rem;
       border-radius: var(--radius-sm);
-      background: var(--surface-secondary);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(245, 247, 244, 0.10);
+      border: 1px solid rgba(245, 247, 244, 0.22);
+      color: #F5F7F4;
       font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
@@ -206,8 +199,8 @@ import { Project } from '../../../core/models/project.model';
 
     .project-selector-btn:hover,
     .project-selector-btn.open {
-      background: var(--surface-hover);
-      border-color: var(--primary-border, rgba(139, 92, 246, 0.4));
+      background: rgba(245, 247, 244, 0.16);
+      border-color: rgba(212, 240, 106, 0.55);
     }
 
     .project-folder-icon {
@@ -222,7 +215,7 @@ import { Project } from '../../../core/models/project.model';
     }
 
     .chevron-icon {
-      color: var(--text-muted);
+      color: rgba(245, 247, 244, 0.80);
       transition: transform var(--transition-fast);
       flex-shrink: 0;
     }
@@ -231,27 +224,28 @@ import { Project } from '../../../core/models/project.model';
       transform: rotate(180deg);
     }
 
-    /* Search Box */
+    /* Search Box (on Petrol Green Header) */
     .search-box {
       flex: 1;
       max-width: 380px;
       position: relative;
       display: flex;
       align-items: center;
-      background: var(--surface-secondary);
-      border: 1px solid var(--border);
+      background: rgba(245, 247, 244, 0.10);
+      border: 1px solid rgba(245, 247, 244, 0.22);
       border-radius: var(--radius-sm);
       padding: 0 0.65rem;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .search-box:focus-within {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: rgba(245, 247, 244, 0.16);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 240, 106, 0.24);
     }
 
     .search-icon {
-      color: var(--text-muted);
+      color: rgba(245, 247, 244, 0.78);
       margin-right: 0.5rem;
       flex-shrink: 0;
     }
@@ -260,14 +254,14 @@ import { Project } from '../../../core/models/project.model';
       flex: 1;
       background: transparent;
       border: none;
-      color: var(--text);
+      color: #F5F7F4;
       outline: none;
       font-size: 0.8125rem;
       padding: 0.45rem 0;
     }
 
     .search-input::placeholder {
-      color: var(--text-muted);
+      color: rgba(245, 247, 244, 0.70);
     }
 
     .kbd {
@@ -275,9 +269,9 @@ import { Project } from '../../../core/models/project.model';
       font-size: 0.6875rem;
       padding: 0.15rem 0.35rem;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      background: rgba(245, 247, 244, 0.12);
+      border: 1px solid rgba(245, 247, 244, 0.25);
+      color: rgba(245, 247, 244, 0.85);
     }
 
     /* Header Actions */
@@ -290,6 +284,12 @@ import { Project } from '../../../core/models/project.model';
 
     .btn-mobile-search {
       display: none;
+      color: #F5F7F4;
+    }
+
+    .btn-mobile-search:hover:not(:disabled) {
+      background: rgba(245, 247, 244, 0.14);
+      color: var(--primary);
     }
 
     /* User Identity Chip */
@@ -303,28 +303,28 @@ import { Project } from '../../../core/models/project.model';
       gap: 0.5rem;
       padding: 0.25rem 0.65rem 0.25rem 0.25rem;
       border-radius: 9999px;
-      background: var(--surface-secondary);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(245, 247, 244, 0.10);
+      border: 1px solid rgba(245, 247, 244, 0.22);
+      color: #F5F7F4;
       cursor: pointer;
       transition: all var(--transition-fast);
     }
 
     .user-chip:hover,
     .user-chip.open {
-      background: var(--surface-hover);
-      border-color: rgba(139, 92, 246, 0.4);
+      background: rgba(245, 247, 244, 0.16);
+      border-color: rgba(212, 240, 106, 0.55);
     }
 
     .avatar-badge {
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      color: #C4B5FD;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: var(--primary-ink);
       font-size: 0.6875rem;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -334,7 +334,7 @@ import { Project } from '../../../core/models/project.model';
     .user-chip-name {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: var(--text);
+      color: #F5F7F4;
       max-width: 120px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -347,10 +347,10 @@ import { Project } from '../../../core/models/project.model';
       top: calc(100% + 8px);
       right: 0;
       min-width: 200px;
-      background: #181825;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-lg);
       z-index: 100;
       padding: 0.35rem;
       animation: fadeIn 0.12s ease-out;
@@ -386,6 +386,7 @@ import { Project } from '../../../core/models/project.model';
       background: transparent;
       color: var(--text);
       font-size: 0.8125rem;
+      font-weight: 500;
       border-radius: var(--radius-sm);
       cursor: pointer;
       text-align: left;
@@ -393,20 +394,20 @@ import { Project } from '../../../core/models/project.model';
     }
 
     .dropdown-item:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-secondary);
     }
 
     .dropdown-item.active {
-      background: rgba(139, 92, 246, 0.15);
-      color: #C4B5FD;
-      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 700;
     }
 
     .project-bullet {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--brand);
       flex-shrink: 0;
     }
 
@@ -418,7 +419,7 @@ import { Project } from '../../../core/models/project.model';
     }
 
     .new-project-action {
-      color: var(--primary);
+      color: var(--brand);
       font-weight: 600;
     }
 
@@ -444,11 +445,11 @@ import { Project } from '../../../core/models/project.model';
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(139, 92, 246, 0.25);
-      border: 1px solid rgba(139, 92, 246, 0.5);
-      color: #DDD6FE;
+      background: var(--brand);
+      border: 1px solid var(--brand-deep);
+      color: var(--primary);
       font-size: 0.8125rem;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -463,8 +464,8 @@ import { Project } from '../../../core/models/project.model';
 
     .profile-name {
       font-size: 0.875rem;
-      font-weight: 600;
-      color: #FFFFFF;
+      font-weight: 700;
+      color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -479,11 +480,11 @@ import { Project } from '../../../core/models/project.model';
     }
 
     .text-danger {
-      color: #F87171;
+      color: var(--danger);
     }
 
     .text-danger:hover {
-      background: rgba(239, 68, 68, 0.12);
+      background: var(--danger-soft);
     }
 
     @keyframes fadeIn {
@@ -525,8 +526,9 @@ import { Project } from '../../../core/models/project.model';
         top: 65px;
         max-width: none;
         z-index: 100;
-        background: #181825;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        background: var(--brand);
+        border-color: rgba(212, 240, 106, 0.45);
+        box-shadow: var(--shadow-lg);
       }
       .btn-text {
         display: none;
@@ -537,6 +539,8 @@ import { Project } from '../../../core/models/project.model';
 export class HeaderComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private changeDetector = inject(ChangeDetectorRef);
+  @ViewChild('searchInput') private searchInput?: ElementRef<HTMLInputElement>;
 
   @Input() projects: Project[] = [];
   @Input() selectedProjectId: string = 'all';
@@ -596,7 +600,7 @@ export class HeaderComponent {
     if (user?.email) {
       return user.email.split('@')[0].slice(0, 2).toUpperCase();
     }
-    return 'TP';
+    return 'NT';
   });
 
   readonly currentProjectName = computed(() => {
@@ -606,6 +610,23 @@ export class HeaderComponent {
     const match = this.projects.find((p) => p.id === this.selectedProjectId);
     return match ? match.name : 'Selecionar projeto';
   });
+
+  @HostListener('document:keydown', ['$event'])
+  onSearchShortcut(event: KeyboardEvent): void {
+    if (event.defaultPrevented || (!event.ctrlKey && !event.metaKey) ||
+        event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return;
+
+    const input = this.searchInput?.nativeElement;
+    // Do not steal focus from a modal dialog.
+    if (!input || input.disabled || input.ownerDocument.querySelector('[role="dialog"]')) return;
+
+    event.preventDefault();
+    if (input.getClientRects().length === 0) {
+      this.showMobileSearch.set(true);
+      this.changeDetector.detectChanges();
+    }
+    input.focus();
+  }
 
   @HostListener('document:click')
   onDocumentClick(): void {

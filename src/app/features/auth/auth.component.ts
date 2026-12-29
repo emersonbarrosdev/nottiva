@@ -15,13 +15,9 @@ import { environment } from '../../../environments/environment';
       <div class="auth-card">
         <!-- Logo -->
         <div class="auth-brand">
-          <div class="brand-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <h1 class="brand-title">TODO <span class="highlight">PRO</span></h1>
-          <p class="brand-subtitle">Simplicidade, velocidade e foco nas suas tarefas.</p>
+          <img class="brand-icon" src="favicon.svg" width="44" height="44" alt="" />
+          <h1 class="brand-title">Nottiva</h1>
+          <p class="brand-subtitle">Suas ideias em ação.</p>
         </div>
 
         <!-- Step 1: Email Form -->
@@ -162,7 +158,10 @@ import { environment } from '../../../environments/environment';
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      background: radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 60%), var(--bg);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(212, 240, 106, 0.26) 0%, transparent 44%),
+        radial-gradient(circle at 82% 84%, rgba(22, 61, 54, 0.10) 0%, transparent 48%),
+        var(--bg);
     }
 
     .auth-card {
@@ -170,6 +169,7 @@ import { environment } from '../../../environments/environment';
       max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
       border-radius: var(--radius-lg);
       padding: 2.25rem;
       box-shadow: var(--shadow-lg);
@@ -186,24 +186,16 @@ import { environment } from '../../../environments/environment';
       height: 44px;
       margin: 0 auto 0.85rem;
       border-radius: var(--radius-md);
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+      background: transparent;
+      box-shadow: 0 6px 18px rgba(22, 61, 54, 0.22);
     }
 
     .brand-title {
       font-size: 1.5rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      color: var(--brand);
       margin-bottom: 0.35rem;
-    }
-
-    .highlight {
-      color: var(--primary);
     }
 
     .brand-subtitle {
@@ -225,8 +217,8 @@ import { environment } from '../../../environments/environment';
 
     .form-label {
       font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+      font-weight: 600;
+      color: var(--text);
     }
 
     .field-error {
@@ -235,12 +227,12 @@ import { environment } from '../../../environments/environment';
     }
 
     .error-banner {
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
       border-radius: var(--radius-sm);
       padding: 0.65rem 0.85rem;
       font-size: 0.8125rem;
-      color: #FCA5A5;
+      color: #991B1B;
     }
 
     .turnstile-box {
@@ -272,7 +264,8 @@ import { environment } from '../../../environments/environment';
 
     .otp-title {
       font-size: 1.25rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--brand);
       margin-bottom: 0.4rem;
     }
 
@@ -299,9 +292,9 @@ import { environment } from '../../../environments/environment';
       height: 56px;
       text-align: center;
       font-size: 1.5rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
-      background: var(--surface-secondary);
+      background: var(--bg);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       outline: none;
@@ -311,7 +304,7 @@ import { environment } from '../../../environments/environment';
     .otp-digit:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px var(--primary-soft);
-      background: var(--surface-hover);
+      background: var(--surface);
     }
 
     .otp-footer {
@@ -337,8 +330,8 @@ import { environment } from '../../../environments/environment';
     .spinner {
       width: 14px;
       height: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #FFFFFF;
+      border: 2px solid rgba(22, 61, 54, 0.25);
+      border-top-color: var(--primary-ink);
       border-radius: 50%;
       animation: spin 0.6s linear infinite;
     }

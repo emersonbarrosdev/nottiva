@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { fixtureProviders } from '../../../../testing/fixtures';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HeaderComponent } from './header.component';
@@ -17,8 +18,7 @@ describe('HeaderComponent', () => {
       providers: [
         provideRouter([]),
         AuthService,
-        ClerkService,
-      ],
+        ClerkService, ...fixtureProviders],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderComponent);
@@ -41,17 +41,50 @@ describe('HeaderComponent', () => {
     expect(compiled.querySelector('a[href="/settings"]')).toBeNull();
   });
 
+  it('should use Nottiva initials when no user identity exists', () => {
+    expect(component.userInitials()).toBe('NT');
+  });
+
   it('should render user identity with avatar initials and short name', async () => {
-    await authService.signIn('emerson.sbarros3@gmail.com');
+    await authService.signIn('synthetic.user@example.invalid');
     await authService.verifyCode('123456');
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     const avatarBadge = compiled.querySelector('.avatar-badge');
-    expect(avatarBadge?.textContent?.trim()).toBe('EM');
+    expect(avatarBadge?.textContent?.trim()).toBe('SY');
 
     const nameSpan = compiled.querySelector('.user-chip-name');
-    expect(nameSpan?.textContent?.trim()).toBe('Emerson.sbarros3');
+    expect(nameSpan?.textContent?.trim()).toBe('Synthetic.user');
+  });
+
+  it('should focus search on Ctrl+K and Cmd+K without changing the query', () => {
+    component.searchQuery = 'synthetic query';
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#header-search-input') as HTMLInputElement;
+    const focus = vi.spyOn(input, 'focus');
+    for (const modifier of [{ ctrlKey: true }, { metaKey: true }]) {
+      const event = new KeyboardEvent('keydown', { key: 'k', cancelable: true, ...modifier });
+      component.onSearchShortcut(event);
+      expect(event.defaultPrevented).toBe(true);
+    }
+    expect(focus).toHaveBeenCalledTimes(2);
+    expect(input.value).toBe('synthetic query');
+    const unrelated = new KeyboardEvent('keydown', { key: 'k', cancelable: true });
+    component.onSearchShortcut(unrelated);
+    expect(unrelated.defaultPrevented).toBe(false);
+    expect(focus).toHaveBeenCalledTimes(2);
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    document.body.append(dialog);
+    try {
+      const blocked = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, cancelable: true });
+      component.onSearchShortcut(blocked);
+      expect(blocked.defaultPrevented).toBe(false);
+      expect(focus).toHaveBeenCalledTimes(2);
+    } finally {
+      dialog.remove();
+    }
   });
 
   it('should toggle user menu on click without calling any API', () => {
