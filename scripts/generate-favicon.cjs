@@ -4,7 +4,7 @@ const path = require('node:path');
 const { chromium } = require('@playwright/test');
 const root = path.join(__dirname, '..');
 async function main() {
-  const svg = fs.readFileSync(path.join(root,'docs/brand/nottiva/v1/svg/icone-digital.svg'));
+  const svg = fs.readFileSync(path.join(root,'docs/brand/nottiva/v2/svg/icone-digital.svg'));
   const browser=await chromium.launch();
   let pngs;
   try {

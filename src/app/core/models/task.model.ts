@@ -51,22 +51,22 @@ export interface UpdateTaskDto extends Partial<CreateTaskDto> {
 }
 
 export const PROJECT_PALETTE: readonly string[] = [
-  '#A78BFA', // Violet
-  '#38BDF8', // Sky Blue
-  '#34D399', // Emerald
-  '#FBBF24', // Amber
-  '#F472B6', // Pink
-  '#818CF8', // Indigo
-  '#FB923C', // Orange
-  '#2DD4BF', // Teal
-  '#E879F9', // Fuchsia
-  '#60A5FA', // Blue
-  '#4ADE80', // Green
+  '#163D36', // Petrol Green
+  '#1D4ED8', // Royal Blue
+  '#0F766E', // Deep Teal
+  '#B45309', // Burnt Amber
+  '#BE185D', // Deep Rose
+  '#4338CA', // Deep Indigo
+  '#C2410C', // Terracotta
+  '#15803D', // Forest Green
+  '#0369A1', // Ocean Blue
+  '#6D28D9', // Plum
+  '#4D7C0F', // Olive Lime
 ];
 
 export function getProjectColor(project?: string | null): string {
   const name = (project || '').trim();
-  if (!name) return '#94A3B8';
+  if (!name) return '#516E68';
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);

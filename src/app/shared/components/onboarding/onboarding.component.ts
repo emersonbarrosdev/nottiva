@@ -50,7 +50,7 @@ import { FormsModule } from '@angular/forms';
     .onboarding-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 8, 14, 0.85);
+      background: rgba(14, 41, 36, 0.60);
       backdrop-filter: blur(8px);
       z-index: 200;
       display: flex;
@@ -63,11 +63,12 @@ import { FormsModule } from '@angular/forms';
     .onboarding-modal {
       width: 100%;
       max-width: 480px;
-      background: #161622;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
       border-radius: var(--radius-xl);
       padding: 2.25rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-lg);
       text-align: center;
       animation: modal-scale 200ms ease-out;
     }
@@ -77,19 +78,19 @@ import { FormsModule } from '@angular/forms';
       padding: 0.25rem 0.75rem;
       border-radius: 9999px;
       font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(139, 92, 246, 0.15);
-      color: #C4B5FD;
-      border: 1px solid rgba(139, 92, 246, 0.3);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-ink);
+      border: 1px solid rgba(22, 61, 54, 0.22);
       margin-bottom: 1rem;
     }
 
     .onboarding-title {
       font-size: 1.5rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 0.5rem;
-      color: #FFFFFF;
+      color: var(--brand);
     }
 
     .onboarding-subtitle {
@@ -121,14 +122,15 @@ import { FormsModule } from '@angular/forms';
     .project-input {
       padding: 0.65rem 0.85rem;
       font-size: 0.9375rem;
-      background: var(--surface-secondary);
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: #FFFFFF;
+      color: var(--text);
       border-radius: var(--radius-sm);
     }
 
     .project-input:focus {
-      border-color: var(--primary);
+      background: var(--surface);
+      border-color: var(--border-focus);
     }
 
     .btn-block {

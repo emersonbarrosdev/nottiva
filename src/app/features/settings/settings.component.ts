@@ -129,13 +129,13 @@ import { Project } from '../../core/models/project.model';
 
     .settings-header {
       height: 60px;
-      border-bottom: 1px solid var(--border);
-      padding: 0 1.5rem;
+      background: var(--brand);
+      border-bottom: 1px solid var(--brand-deep);
+      box-shadow: 0 2px 10px rgba(14, 41, 36, 0.16);
+      padding: 0 max(1.5rem, calc((100% - 852px) / 2));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 900px;
-      margin: 0 auto;
     }
 
     .back-link {
@@ -143,19 +143,22 @@ import { Project } from '../../core/models/project.model';
       align-items: center;
       gap: 0.5rem;
       font-size: 0.875rem;
-      color: var(--text-secondary);
+      font-weight: 500;
+      color: rgba(245, 247, 244, 0.88);
       transition: color var(--transition-fast);
       text-decoration: none;
     }
 
     .back-link:hover {
-      color: var(--text);
+      color: var(--primary);
+      text-decoration: none;
     }
 
     .logo-mini {
       font-size: 1rem;
       font-weight: 700;
-      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      color: #F5F7F4;
     }
 
 

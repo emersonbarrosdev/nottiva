@@ -361,31 +361,31 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .summary-backlog {
-      color: #94A3B8;
+      color: var(--text-secondary);
     }
     .summary-backlog strong {
-      color: #E2E8F0;
+      color: var(--brand);
     }
 
     .summary-doing {
-      color: #93C5FD;
+      color: #1D4ED8;
     }
     .summary-doing strong {
-      color: #60A5FA;
+      color: #1E40AF;
     }
 
     .summary-qa {
-      color: #FDE68A;
+      color: #9A5800;
     }
     .summary-qa strong {
-      color: #FCD34D;
+      color: #7C4700;
     }
 
     .summary-done {
-      color: #A7F3D0;
+      color: #15803D;
     }
     .summary-done strong {
-      color: #34D399;
+      color: #14532D;
     }
 
     .summary-divider {
@@ -398,19 +398,19 @@ import { ProjectService } from '../../core/services/project.service';
       gap: 0.45rem;
       padding: 0.35rem 0.75rem;
       border-radius: var(--radius-sm);
-      background: transparent;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       font-size: 0.8125rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all var(--transition-fast);
     }
 
     .btn-refresh:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-      border-color: var(--text-muted);
+      background: var(--surface-secondary);
+      color: var(--brand);
+      border-color: var(--brand);
     }
 
     .btn-refresh:disabled {
@@ -448,11 +448,11 @@ import { ProjectService } from '../../core/services/project.service';
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.28rem 0.65rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 9999px;
       font-size: 0.75rem;
       font-weight: 600;
-      background: var(--surface-secondary);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       cursor: pointer;
@@ -462,14 +462,16 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .filter-pill:hover {
-      background: var(--surface-hover);
-      color: var(--text);
+      background: var(--surface-secondary);
+      color: var(--brand);
+      border-color: var(--brand);
     }
 
     .filter-pill.active {
-      background: rgba(139, 92, 246, 0.18);
-      border-color: var(--primary);
-      color: #C4B5FD;
+      background: var(--primary);
+      border-color: var(--brand);
+      color: var(--primary-ink);
+      font-weight: 700;
     }
 
     .pill-badge {
@@ -482,20 +484,20 @@ import { ProjectService } from '../../core/services/project.service';
       border-radius: 9999px;
       font-size: 0.6875rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
       line-height: 1;
       transition: all var(--transition-fast);
     }
 
     .filter-pill:hover .pill-badge {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.14);
+      color: var(--brand);
+      background: var(--surface-hover);
     }
 
     .filter-pill.active .pill-badge {
-      background: rgba(139, 92, 246, 0.35);
-      color: #EDE9FE;
+      background: var(--brand);
+      color: var(--primary);
     }
 
     .secondary-filters {
@@ -510,13 +512,13 @@ import { ProjectService } from '../../core/services/project.service';
       padding: 0.4rem 2.2rem 0.4rem 0.85rem;
       font-size: 0.8125rem;
       font-weight: 500;
-      color: var(--text-secondary);
-      background-color: var(--surface-secondary);
+      color: var(--text);
+      background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       cursor: pointer;
       white-space: nowrap;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23163D36' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.75rem center;
       appearance: none;
@@ -525,12 +527,13 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .select-compact:hover {
-      border-color: var(--text-muted);
-      color: var(--text);
+      border-color: var(--brand);
+      color: var(--brand);
     }
 
     .select-compact:focus {
-      border-color: var(--primary);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--primary-soft);
       outline: none;
     }
 
@@ -542,22 +545,24 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .workflow-section {
-      background: #14141E;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
     .workflow-section.section-qa {
-      border-color: rgba(245, 158, 11, 0.3);
+      border-color: rgba(180, 83, 9, 0.35);
     }
 
     /* Tasks Panel */
     .tasks-panel {
-      background: #14141E;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
     .panel-header {
@@ -565,20 +570,20 @@ import { ProjectService } from '../../core/services/project.service';
       align-items: center;
       gap: 0.65rem;
       padding: 0.75rem 1.15rem;
-      background: #171725;
-      border-bottom: 1px solid var(--border);
+      background: var(--brand);
+      border-bottom: 1px solid var(--brand-deep);
     }
 
     .section-heading {
       font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.05em;
-      color: #FFFFFF;
+      color: #F5F7F4;
     }
 
     .section-counter {
       font-size: 0.75rem;
-      color: var(--text-muted);
+      color: rgba(245, 247, 244, 0.75);
     }
 
     .section-dot {
@@ -587,11 +592,11 @@ import { ProjectService } from '../../core/services/project.service';
       border-radius: 50%;
     }
 
-    .dot-all { background: #8B5CF6; }
-    .dot-backlog { background: #94A3B8; }
-    .dot-in-progress, .dot-doing { background: #3B82F6; }
-    .dot-qa { background: #F59E0B; }
-    .dot-done { background: #10B981; }
+    .dot-all { background: var(--primary); }
+    .dot-backlog { background: #CBD5D1; }
+    .dot-in-progress, .dot-doing { background: #60A5FA; }
+    .dot-qa { background: #FBBF24; }
+    .dot-done { background: #4ADE80; }
 
     .section-tasks {
       display: flex;
@@ -609,7 +614,6 @@ import { ProjectService } from '../../core/services/project.service';
     .task-list {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
     }
 
     .task-row {
@@ -617,9 +621,9 @@ import { ProjectService } from '../../core/services/project.service';
       align-items: center;
       justify-content: space-between;
       gap: 1.25rem;
-      padding: 0.65rem 1rem;
-      background: #14141E;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 0.7rem 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--surface-secondary);
       cursor: pointer;
       transition: background var(--transition-fast);
     }
@@ -629,15 +633,15 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .task-row:hover {
-      background: #181827;
+      background: var(--bg);
     }
 
     .task-row.highlight-qa {
-      background: rgba(245, 158, 11, 0.03);
+      background: #FFFDF5;
     }
 
     .task-row.highlight-qa:hover {
-      background: rgba(245, 158, 11, 0.06);
+      background: #FEF9E7;
     }
 
     .task-row.task-done .task-title {
@@ -661,10 +665,10 @@ import { ProjectService } from '../../core/services/project.service';
       flex-shrink: 0;
     }
 
-    .status-backlog { background: #94A3B8; }
-    .status-in_progress, .status-doing { background: #3B82F6; }
-    .status-qa { background: #F59E0B; }
-    .status-done { background: #10B981; }
+    .status-backlog { background: #64748B; }
+    .status-in_progress, .status-doing { background: #2563EB; }
+    .status-qa { background: #D97706; }
+    .status-done { background: #15803D; }
 
     .task-title {
       font-size: 0.875rem;
@@ -729,15 +733,15 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .qa-flag-rejected {
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid #EF4444;
-      color: #F87171;
+      background: #FEE2E2;
+      border: 1px solid #DC2626;
+      color: #991B1B;
     }
 
     .qa-flag-pending {
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid #F59E0B;
-      color: #FBBF24;
+      background: #FEF3C7;
+      border: 1px solid #D97706;
+      color: #92400E;
     }
 
     /* Card Action Buttons */
@@ -746,8 +750,8 @@ import { ProjectService } from '../../core/services/project.service';
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.22rem 0.65rem;
-      border-radius: 4px;
+      padding: 0.24rem 0.7rem;
+      border-radius: 5px;
       font-size: 0.6875rem;
       font-weight: 700;
       border: 1px solid transparent;
@@ -762,36 +766,37 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .btn-card-start {
-      background: rgba(59, 130, 246, 0.18);
-      border-color: #3B82F6;
-      color: #93C5FD;
+      background: var(--primary);
+      border-color: #B4D24C;
+      color: var(--primary-ink);
     }
 
     .btn-card-start:hover:not(:disabled) {
-      background: #3B82F6;
-      color: #FFFFFF;
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--primary);
     }
 
     .btn-card-finish {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: #F59E0B;
-      color: #FCD34D;
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #92400E;
     }
 
     .btn-card-finish:hover:not(:disabled) {
-      background: #F59E0B;
-      color: #000000;
+      background: #B45309;
+      color: #FFFFFF;
     }
 
     .btn-card-qa {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #FCD34D;
+      background: var(--surface-secondary);
+      border-color: var(--brand);
+      color: var(--brand);
     }
 
     .btn-card-qa:hover:not(:disabled) {
-      background: #F59E0B;
-      color: #000000;
+      background: var(--brand);
+      color: var(--primary);
     }
 
     .done-check-pill {
@@ -802,9 +807,9 @@ import { ProjectService } from '../../core/services/project.service';
       border-radius: 4px;
       font-size: 0.6875rem;
       font-weight: 700;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6EE7B7;
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #166534;
       white-space: nowrap;
     }
 
@@ -817,20 +822,20 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .priority-high {
-      background: rgba(239, 68, 68, 0.15);
-      color: #FCA5A5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
     }
 
     .priority-normal {
-      background: rgba(148, 163, 184, 0.12);
-      color: #94A3B8;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: var(--surface-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
     }
 
     .priority-low {
-      background: rgba(107, 114, 128, 0.15);
-      color: #9CA3AF;
+      background: var(--bg);
+      color: var(--text-muted);
       border: 1px solid var(--border);
     }
 
@@ -845,18 +850,19 @@ import { ProjectService } from '../../core/services/project.service';
     }
 
     .due-tag.overdue {
-      background: rgba(239, 68, 68, 0.15);
-      color: #F87171;
-      border-color: rgba(239, 68, 68, 0.3);
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #FECACA;
     }
 
     /* Empty State */
     .empty-state {
       text-align: center;
       padding: 3.5rem 1.5rem;
-      background: #14141E;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -867,9 +873,10 @@ import { ProjectService } from '../../core/services/project.service';
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.15);
-      color: #10B981;
+      background: var(--primary);
+      color: var(--brand);
       font-size: 1.25rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -879,7 +886,7 @@ import { ProjectService } from '../../core/services/project.service';
     .empty-title {
       font-size: 1.125rem;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--brand);
     }
 
     .empty-subtitle {

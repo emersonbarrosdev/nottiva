@@ -70,7 +70,7 @@ import { Toast, ToastService } from '../../../core/services/toast.service';
       border-left: 3px solid var(--warning);
     }
     .toast-info {
-      border-left: 3px solid var(--primary);
+      border-left: 3px solid var(--brand);
     }
 
     .toast-message {
@@ -78,19 +78,19 @@ import { Toast, ToastService } from '../../../core/services/toast.service';
     }
 
     .toast-action {
-      background: var(--primary-soft);
-      color: var(--accent);
+      background: var(--primary);
+      color: var(--primary-ink);
       border-radius: var(--radius-xs);
-      padding: 0.25rem 0.5rem;
+      padding: 0.25rem 0.55rem;
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background var(--transition-fast);
+      transition: background var(--transition-fast), color var(--transition-fast);
     }
 
     .toast-action:hover {
-      background: var(--primary);
-      color: #FFFFFF;
+      background: var(--brand);
+      color: var(--primary);
     }
 
     .toast-close {

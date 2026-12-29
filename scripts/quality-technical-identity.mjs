@@ -50,7 +50,8 @@ validateWrangler(read('wrangler.json'),baseline,browserDir.replaceAll('\\','/'))
 assert.equal(buildRoot.replaceAll('\\','/'),'dist/nottiva');
 const gate=read('docs/engineering/31-quality/release-status.json');
 validateGates(gate,freeze);
-assert.deepEqual(bytes('src/favicon.svg'),bytes('docs/brand/nottiva/v1/svg/icone-digital.svg'),'Favicon must be exact approved SVG');
+const approvedFavicon=freeze?'docs/brand/nottiva/v1/svg/icone-digital.svg':'docs/brand/nottiva/v2/svg/icone-digital.svg';
+assert.deepEqual(bytes('src/favicon.svg'),bytes(approvedFavicon),'Favicon must be exact approved SVG');
 const ico=bytes('src/favicon.ico');
 assert.equal(ico.readUInt16LE(0),0);assert.equal(ico.readUInt16LE(2),1);assert.equal(ico.readUInt16LE(4),2);
 for(let i=0;i<2;i++){const pos=6+i*16,size=[16,32][i],offset=ico.readUInt32LE(pos+12),length=ico.readUInt32LE(pos+8);assert.equal(ico[pos],size);assert.equal(ico[pos+1],size);assert.ok(offset+length<=ico.length);assert.equal(ico.subarray(offset,offset+8).toString('hex'),'89504e470d0a1a0a');assert.equal(ico.readUInt32BE(offset+16),size);assert.equal(ico.readUInt32BE(offset+20),size);}
